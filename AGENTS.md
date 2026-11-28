@@ -1,3 +1,8 @@
+<!-- INTERNAL BUILD (air-gapped):
+Update checks and public release downloads are disabled.
+No telemetry. No external network calls at runtime.
+-->
+
 # Treehouse - Agent Guide
 
 Treehouse is a Go CLI that manages a pool of reusable git worktrees (or, opt-in, Jujutsu workspaces) so parallel AI coding agents get isolated environments instantly.

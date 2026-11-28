@@ -190,6 +190,9 @@ func IsCacheStale(currentVersion string) bool {
 // SpawnBackgroundCheck spawns a detached child process to check for updates.
 // The child process inherits TREEHOUSE_NO_UPDATE_CHECK=1 to prevent recursive spawning.
 func SpawnBackgroundCheck(currentVersion string) error {
+	// INTERNAL: update checks disabled for air-gapped deployment
+	return nil
+	// original body removed
 	self, err := os.Executable()
 	if err != nil {
 		return fmt.Errorf("resolving executable: %w", err)
@@ -328,6 +331,9 @@ func resolveAbs(path string) (string, error) {
 // RunBackgroundCheck is the entry point for the --update-check child process.
 // It checks for updates, writes the cache, and exits silently.
 func RunBackgroundCheck(args []string) {
+	// INTERNAL: update checks disabled for air-gapped deployment
+	return
+	// original body removed
 	if len(args) == 0 {
 		os.Exit(1)
 	}
